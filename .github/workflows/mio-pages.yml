@@ -1,0 +1,123 @@
+# Deploy the I2C Stick release zip + the /mio site (docs/mio-site-plan.md §2.2, in the mio repo on GitLab).
+#
+# Lives in the mio repo as github/mio-pages.yml; a copy goes into the target repo's main as
+# .github/workflows/mio-pages.yml, in a commit with [skip ci] (otherwise that push starts site-pages.yml).
+#
+# The I2C Stick site is the release zip of `tag`, byte for byte: nothing is rebuilt. With `with_mio`, the branch
+# mio-pages (one orphan commit, force-pushed by github/publish_mio.py in the mio repo) is added as mio/. The check step proves
+# that every zip file is deployed unchanged and that mio/ only adds files. with_mio=false deploys the zip alone: the
+# rollback.
+#
+# Started only by workflow_dispatch on main (the github-pages environment lets main deploy). publish_mio.py starts
+# it after pushing mio-pages; it can also be run by hand from the Actions tab (with_mio=false: the rollback).
+name: mio-pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: I2C Stick release whose zip is the site (Vx.y.z)
+        type: string
+        default: V1.6.0
+        required: true
+      with_mio:
+        description: Add the mio-pages branch as /mio (false = the zip only, the rollback)
+        type: boolean
+        default: true
+      zip_sha256:
+        description: SHA-256 of the zip; only needed for a tag the workflow does not know
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Same group as site-pages.yml, so the two never deploy at the same time. Never cancel a running deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Release zip into dist/
+        env:
+          TAG: ${{ inputs.tag }}
+          ZIP_SHA256: ${{ inputs.zip_sha256 }}
+          # Releases are not copied to forks: the zip always comes from the original repo.
+          ZIP_REPO: melexis/i2c-stick
+        run: |
+          [[ "$TAG" =~ ^V[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::tag '$TAG': expected Vx.y.z"; exit 1; }
+          case "$TAG" in
+            V1.6.0) want=09150064fe5038f80150f3959fe9ba8e6fdae5ead5f9eeb75318c2f3e45e7525 ;;
+            *) want="$ZIP_SHA256" ;;
+          esac
+          [[ "$want" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::no SHA-256 known for $TAG: pass the input zip_sha256"; exit 1; }
+          curl -fsSL --retry 3 -o release.zip "https://github.com/$ZIP_REPO/releases/download/$TAG/i2c-stick-$TAG.zip"
+          echo "$want  release.zip" | sha256sum -c -
+          rm -rf zip ref dist
+          mkdir zip
+          unzip -q release.zip -d zip
+          [ "$(ls -A zip)" = "i2c-stick-$TAG" ] || { echo "::error::zip: expected one folder i2c-stick-$TAG/"; ls -A zip; exit 1; }
+          mv "zip/i2c-stick-$TAG" ref   # reference copy for the check step, never changed
+          cp -a ref dist
+          echo "zip: $(find ref -type f | wc -l) files"
+
+      - name: Branch mio-pages into dist/mio/
+        if: inputs.with_mio
+        env:
+          REPO: ${{ github.repository }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+        run: |
+          rm -rf mio-src
+          git clone -q --depth 1 --single-branch --branch mio-pages "$REPO_URL" mio-src
+          echo "mio-pages: $(git -C mio-src log -1 --format='%h %cI %s')"
+          rm -rf mio-src/.git
+          [ ! -e dist/mio ] || { echo "::error::the zip already has mio/: /mio would replace files"; exit 1; }
+          cp -a mio-src dist/mio
+          [ -f dist/mio/index.html ] || { echo "::error::mio-pages has no index.html"; exit 1; }
+          # Nothing 905xx outside melexis/i2c-stick (plan D1). publish_mio.py never pushes it; this stops a deploy.
+          if [ "$REPO" != melexis/i2c-stick ] && grep -rlaiE '905([0-9]{2}|xx)' dist/mio; then
+            echo "::error::905xx content on $REPO"; exit 1
+          fi
+
+      - name: Check that the zip files are unchanged and /mio only adds
+        env:
+          WITH_MIO: ${{ inputs.with_mio }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          export LC_ALL=C
+          (cd ref && find . -type f | sort) > ref.list
+          (cd dist && find . -type f | sort) > dist.list
+          (cd ref && find . -type f -print0 | sort -z | xargs -0 sha256sum) > ref.sha
+          (cd dist && sha256sum --quiet -c ../ref.sha)   # every zip file is in dist/, same bytes
+          comm -13 ref.list dist.list > added.list
+          if [ "$WITH_MIO" = true ]; then
+            if grep -v '^\./mio/' added.list; then echo "::error::files added outside mio/"; exit 1; fi
+            grep -qx './mio/index.html' added.list || { echo "::error::no mio/index.html"; exit 1; }
+          else
+            if [ -s added.list ]; then echo "::error::with_mio=false must deploy the zip only"; cat added.list; exit 1; fi
+          fi
+          # upload-pages-artifact leaves out hidden files: none may be needed.
+          if find dist -name '.*' | grep .; then echo "::error::hidden files would not be deployed"; exit 1; fi
+          {
+            echo "### mio-pages: $TAG zip + $( [ "$WITH_MIO" = true ] && echo /mio || echo 'no /mio (rollback)')"
+            echo "- zip files, unchanged: $(wc -l < ref.list)"
+            echo "- added under mio/: $(wc -l < added.list)"
+          } | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+        with:
+          path: dist/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
