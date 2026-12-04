@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#00354B">
+  <title>MLX90901 · Melexis IO</title>
+  <link rel="icon" href="../img/m-blue.svg" type="image/svg+xml">
+  <link rel="icon" href="../img/m-green.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/mio.css">
+  <link rel="stylesheet" href="./page.css">
+  <script type="module" src="../js/mio.js"></script>
+</head>
+<body>
+  <header data-mio-bar></header>
+  <main data-mio-page="./page.js">
+    <nav class="mio-crumbs" aria-label="Breadcrumb"><a href="../">All products</a></nav>
+    <h1>MLX90901</h1>
+    <div class="mio-stack">
+      <section class="mio-card" aria-labelledby="h-sensor">
+        <div class="mio-row mio-row--between">
+          <h2 id="h-sensor">Sensor</h2>
+          <span class="x9-state" data-x9="state" data-s="idle">Stopped</span>
+        </div>
+        <div class="mio-row">
+          <button type="button" class="mio-btn-primary" data-x9="start" disabled>Start</button>
+          <button type="button" class="mio-btn" data-x9="stop" disabled>Stop</button>
+          <button type="button" class="mio-btn" data-x9="tare" disabled>Tare</button>
+        </div>
+        <p class="x9-msg" data-x9="msg">Connect the Melexis IO board, then press Start.</p>
+      </section>
+
+      <div class="x9-grid">
+        <section class="mio-card" aria-labelledby="h-force">
+          <h2 id="h-force">Force</h2>
+          <div class="x9-mag"><span data-x9="mag">–</span> <span class="x9-unit">N</span></div>
+          <dl class="x9-vals mio-mono">
+            <dt class="x9-fz">F<sub>z</sub></dt><dd data-x9="fz">–</dd>
+            <dt class="x9-fxy">F<sub>x</sub></dt><dd data-x9="fx">–</dd>
+            <dt class="x9-fxy">F<sub>y</sub></dt><dd data-x9="fy">–</dd>
+            <dt>x</dt><dd data-x9="x">–</dd>
+            <dt>y</dt><dd data-x9="y">–</dd>
+          </dl>
+        </section>
+        <section class="mio-card" aria-labelledby="h-3d">
+          <div class="mio-row mio-row--between">
+            <h2 id="h-3d">Trophy</h2>
+            <span class="mio-row">
+              <button type="button" class="mio-btn mio-btn--small" data-x9="view-reset">Reset view</button>
+              <button type="button" class="mio-btn mio-btn--small" data-x9="full">Full screen</button>
+            </span>
+          </div>
+          <div class="x9-3d" data-x9="stage"><canvas data-x9="view" aria-label="3D view of the trophy hand with the force on the MLX90901 fingertip"></canvas>
+            <p class="x9-3d-msg" data-x9="view-msg">Loading the 3D model…</p>
+            <div class="x9-hud" aria-live="off">
+              <div class="x9-hud-read">
+                <span class="x9-state" data-x9="hud-state" data-s="idle">Stopped</span>
+                <div class="x9-hud-mag" data-x9="hud-mag">–</div>
+                <div class="x9-hud-vals mio-mono" data-x9="hud-vals"></div>
+              </div>
+              <div class="x9-hud-btns">
+                <button type="button" class="mio-btn mio-btn--small" data-x9="full-tare">Tare</button>
+                <button type="button" class="mio-btn mio-btn--small" data-x9="full-reset">Reset view</button>
+                <button type="button" class="mio-btn mio-btn--small" data-x9="full-exit">Exit full screen</button>
+              </div>
+            </div></div>
+          <div class="mio-row x9-small">
+            <label>Arrow scale <input type="range" min="0.5" max="10" step="0.5" value="3" data-x9="scale"></label>
+            <span class="mio-mono" data-x9="scale-out">3 mm/N</span>
+            <span><span class="x9-key x9-key--fz"></span>F<sub>z</sub> <span class="x9-key x9-key--fxy"></span>F<sub>x</sub>, F<sub>y</sub></span>
+          </div>
+        </section>
+      </div>
+
+      <section class="mio-card" aria-labelledby="h-link">
+        <h2 id="h-link">Link</h2>
+        <dl class="x9-stats mio-mono" data-x9="counters"></dl>
+      </section>
+
+      <section class="mio-card" aria-labelledby="h-comm">
+        <h2 id="h-comm">Communication</h2>
+        <button type="button" class="mio-btn-primary" data-mio-ping>Check communication</button>
+        <div data-mio-ping-out></div>
+      </section>
+      <mio-scpi-console></mio-scpi-console>
+    </div>
+  </main>
+</body>
+</html>

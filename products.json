@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "about": "Product pages of the Melexis IO site (docs/mio-site-plan.md §5.5). path is relative to this file.",
+  "products": [
+    { "id": "mlx905xx", "name": "MLX90514 / MLX90520", "desc": "Live angle (°, ° ′ ″, LSB, rad, mrad), noise histogram and 3D rotor view.",
+      "path": "mlx905xx/", "boards": ["MIO1"], "needs": ["SPI"] },
+    { "id": "mlx90901", "name": "MLX90901", "desc": "Trophy-hand demo: live force (Fx, Fy, Fz) and contact point, drawn as arrows on a 3D trophy.",
+      "path": "mlx90901/", "boards": ["MIO1", "KB20"], "needs": ["I2C"] }
+  ]
+}

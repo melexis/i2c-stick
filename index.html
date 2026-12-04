@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#00354B">
+  <title>Melexis IO</title>
+  <link rel="icon" href="img/m-blue.svg" type="image/svg+xml">
+  <link rel="icon" href="img/m-green.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/mio.css">
+  <script type="module" src="js/mio.js"></script>
+</head>
+<body>
+  <header data-mio-bar></header>
+  <main data-mio-page="">
+    <h1>Melexis IO</h1>
+    <p class="mio-lead">Connect a Melexis IO board, then open a product. The connection stays open while you move between pages. USB serial works in Chrome or Edge on a computer or Android; on iPhone and iPad, Connect opens the board page (USB Ethernet).</p>
+
+    <section class="mio-section" aria-labelledby="h-products">
+      <h2 id="h-products">Products</h2>
+      <ul class="tools">
+        <li><a class="tool" href="mlx905xx/"><span class="tool__name">MLX90514 / MLX90520</span><span class="tool__desc">Check communication with the board and send SCPI commands.</span></a></li>
+        <li><a class="tool" href="mlx90901/"><span class="tool__name">MLX90901</span><span class="tool__desc">Trophy-hand demo: live force and contact point on a 3D trophy.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="mio-section" aria-labelledby="h-tools">
+      <h2 id="h-tools">Tools</h2>
+      <ul class="tools">
+        <li><a class="tool" href="console/" data-mio-full><span class="tool__name">Console</span><span class="tool__desc">Board dashboard, SCPI console, firmware update, and the board page for iPhone and iPad (USB Ethernet).</span></a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

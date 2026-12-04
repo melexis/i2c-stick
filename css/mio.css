@@ -1,0 +1,223 @@
+/* Melexis IO (/mio) — brand per docs/brand/melexis-branding-style-guideline.md, applied as docs/mio-site-plan.md §6.
+   Layers: 1. the guide's §4.1 tokens, verbatim; 2. --mio-* roles that page CSS uses (light from the tokens, dark from
+   the guide's dark values); 3. components. Structural class names .tool/.tool__name/.tool__desc follow melexis.io. */
+
+/* Fonts: self-hosted woff2 (Latin subset), SIL OFL 1.1: ../fonts/OFL.txt */
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 300; font-display: swap; src: url(../fonts/lato-300.woff2) format('woff2'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/lato-400.woff2) format('woff2'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/lato-700.woff2) format('woff2'); }
+@font-face { font-family: 'Lato'; font-style: normal; font-weight: 900; font-display: swap; src: url(../fonts/lato-900.woff2) format('woff2'); }
+@font-face { font-family: 'Source Code Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/source-code-pro-400.woff2) format('woff2'); }
+@font-face { font-family: 'Source Code Pro'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/source-code-pro-700.woff2) format('woff2'); }
+
+/* ---- 1. Brand tokens: guide §4.1, verbatim ---- */
+:root {
+  /* Brand Primary Colors */
+  --mlx-color-royal-blue: #00354B;
+  --mlx-color-electric-green: #65BBA9;
+
+  /* Brand Secondary Colors */
+  --mlx-color-coral-red: #DB4140;
+  --mlx-color-gold-yellow: #EEA320;
+  --mlx-color-charcoal-grey: #3E4242;
+  --mlx-color-steel-grey: #B2C4CB;
+
+  /* Background Neutrals */
+  --mlx-bg-page: #EBEBEB;
+  --mlx-bg-surface: #FFFFFF;
+  --mlx-bg-muted: #F5F5F5;
+  --mlx-text-primary: #00354B;
+  --mlx-text-muted: #3E4242;
+
+  /* Data Visualization Palette (Tertiary) */
+  --mlx-viz-01: #2D6C7F;
+  --mlx-viz-02: #599DB2;
+  --mlx-viz-03: #8FC1CC;
+  --mlx-viz-04: #8FCCBC;
+  --mlx-viz-05: #59B29D;
+  --mlx-viz-06: #597F7C;
+  --mlx-viz-07: #C0CC8F;
+  --mlx-viz-08: #D8CFC3;
+  --mlx-viz-09: #CCB28F;
+  --mlx-viz-10: #CC7A7A;
+  --mlx-viz-11: #A35471;
+
+  /* Typography Stacks */
+  --mlx-font-primary: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mlx-font-fallback: 'Calibri', sans-serif;
+  --mlx-font-mono: 'Source Code Pro', SFMono-Regular, Consolas, monospace;
+  --mlx-font-formula: 'Caladea', Georgia, 'Times New Roman', serif;
+}
+
+/* ---- 2. Roles (light canvas, §6) ---- */
+:root {
+  color-scheme: light dark;
+  --mio-page: var(--mlx-bg-page);
+  --mio-surface: var(--mlx-bg-surface);
+  --mio-code: var(--mlx-bg-muted);
+  --mio-heading: var(--mlx-color-royal-blue);
+  --mio-text: var(--mlx-text-primary);
+  --mio-muted: var(--mlx-text-muted);
+  --mio-border: var(--mlx-color-steel-grey);
+  --mio-link: var(--mlx-color-royal-blue);
+  --mio-accent: var(--mlx-color-electric-green);
+  --mio-on-accent: var(--mlx-color-royal-blue);
+  --mio-ok: var(--mlx-color-electric-green);
+  --mio-warn: var(--mlx-color-gold-yellow);
+  --mio-bad: var(--mlx-color-coral-red);
+  --mio-idle: var(--mlx-color-steel-grey);
+  --mio-bar: var(--mlx-color-royal-blue);
+  --mio-shadow: 0 1px 2px rgba(0, 53, 75, .08);
+}
+/* Dark: the guide's dark values (§4.2 darkMode). Muted text uses Steel Grey, not #597F7C, which is 3.1:1 on the
+   panels (below WCAG AA); #597F7C stays for borders and dividers. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mio-page: #001E2B;
+    --mio-surface: #1A2F3B;
+    --mio-code: #001E2B;
+    --mio-heading: #FFFFFF;
+    --mio-text: #D8CFC3;
+    --mio-muted: var(--mlx-color-steel-grey);
+    --mio-border: #597F7C;
+    --mio-link: var(--mlx-color-electric-green);
+    --mio-shadow: none;
+  }
+}
+
+/* ---- 3. Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; background: var(--mio-page); color: var(--mio-text);
+  font: 400 16px/1.5 var(--mlx-font-primary);
+}
+h1, h2, h3 { color: var(--mio-heading); line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-weight: 900; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+h1:focus { outline: none; }
+h2 { font-weight: 700; font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+a { color: var(--mio-link); text-underline-offset: 2px; }
+a:hover { color: var(--mio-accent); }
+code, kbd, .mio-mono { font-family: var(--mlx-font-mono); }
+:focus-visible { outline: 3px solid var(--mio-accent); outline-offset: 2px; }
+.mio-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; }
+.mio-lead { color: var(--mio-muted); font-size: 1.1rem; font-weight: 300; max-width: 60ch; }
+.mio-crumbs { font-size: .9rem; margin-bottom: 8px; color: var(--mio-muted); }
+.mio-section { margin-top: 32px; }
+.mio-section > h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--mio-muted); font-weight: 700; }
+.mio-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mio-row--between { justify-content: space-between; }
+.mio-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--mio-muted); font-weight: 700; }
+.mio-card { display: block; background: var(--mio-surface); border: 1px solid var(--mio-border); border-radius: 8px; padding: 16px; box-shadow: var(--mio-shadow); }
+.mio-stack > * + * { margin-top: 16px; }
+
+/* ---- Navbar: Royal Blue in both modes ---- */
+.mio-bar {
+  position: sticky; top: 0; z-index: 10; background: var(--mio-bar); color: #fff;
+  display: flex; align-items: center; gap: 12px 16px; padding: 10px 16px; min-height: 56px;
+}
+.mio-bar__home { display: inline-flex; margin-right: auto; border-radius: 4px; }
+.mio-bar__home img { display: block; height: 28px; width: auto; }
+.mio-bar__status { display: flex; align-items: center; gap: 8px; font-size: .9rem; white-space: nowrap; min-width: 0; }
+.mio-bar__board { font-family: var(--mlx-font-mono); font-size: .8rem; opacity: .9; overflow: hidden; text-overflow: ellipsis; }
+.mio-bar__board:not(:empty)::after { content: ''; display: inline-block; width: 1px; height: 1em; background: rgba(255, 255, 255, .4); margin-left: 8px; vertical-align: -2px; }
+.mio-bar .mio-btn:not(.mio-btn--primary) { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .6); }
+.mio-bar .mio-btn:not(.mio-btn--primary):hover { border-color: var(--mio-accent); color: #fff; }
+@media (max-width: 560px) {
+  .mio-bar { gap: 10px; padding: 8px 16px; }
+  .mio-bar__home img { height: 24px; }
+  .mio-bar__board { display: none; }
+  .mio-bar__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mio-bar__install span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mio-bar__install { min-width: 32px; justify-content: center; }
+}
+
+/* Status dot: never colour alone, the word is next to it (or read out on phones) */
+.mio-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--mio-idle); box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
+.mio-dot[data-state="ready"] { background: var(--mio-ok); }
+.mio-dot[data-state="connecting"] { background: var(--mio-warn); }
+.mio-dot[data-state="lost"] { background: var(--mio-bad); }
+
+/* Notice under the navbar (e.g. "close the other tab") */
+.mio-notice {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px;
+  background: var(--mio-surface); color: var(--mio-text); border-bottom: 3px solid var(--mio-warn);
+}
+.mio-notice__text { margin: 0; flex: 1 1 240px; }
+.mio-notice--info { border-bottom-color: var(--mio-accent); }
+/* Install button in the navbar: icon + word; icon only on narrow screens */
+.mio-bar__install { display: inline-flex; align-items: center; gap: 6px; }
+.mio-bar__install[hidden] { display: none; }
+.mio-bar__install svg { flex: none; }
+
+/* ---- Buttons (.mio-btn-primary: the product page template's name for a primary button) ---- */
+.mio-btn, .mio-btn-primary {
+  font: 700 .9rem/1.2 var(--mlx-font-primary); color: var(--mio-text); background: var(--mio-surface);
+  border: 1px solid var(--mio-border); border-radius: 6px; padding: 9px 16px; cursor: pointer; min-height: 40px;
+}
+.mio-btn:hover:not(:disabled), .mio-btn-primary:hover:not(:disabled) { border-color: var(--mio-accent); }
+.mio-btn:disabled, .mio-btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.mio-btn--primary, .mio-btn-primary { background: var(--mio-accent); color: var(--mio-on-accent); border-color: var(--mio-accent); }
+.mio-btn--primary:hover:not(:disabled), .mio-btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+.mio-btn--small { font-size: .8rem; padding: 5px 10px; min-height: 32px; font-weight: 400; }
+
+.mio-input {
+  font: 400 .9rem/1.3 var(--mlx-font-mono); color: var(--mio-text); background: var(--mio-code);
+  border: 1px solid var(--mio-border); border-radius: 6px; padding: 9px 10px; min-height: 40px; flex: 1 1 200px; min-width: 0;
+}
+.mio-input:disabled { opacity: .6; }
+
+.mio-badge { font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; color: var(--mio-muted); white-space: nowrap; }
+.mio-badge[data-state="ready"] { color: var(--mio-text); border-color: var(--mio-ok); background: color-mix(in srgb, var(--mio-ok) 18%, transparent); }
+.mio-badge[data-state="connecting"] { border-color: var(--mio-warn); }
+.mio-badge[data-state="lost"] { border-color: var(--mio-bad); }
+
+/* ---- Tiles (melexis.io structure, brand colours) ---- */
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.tool {
+  position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 120px; padding: 18px 44px 18px 18px;
+  background: var(--mio-surface); border: 1px solid var(--mio-border); border-radius: 8px; text-decoration: none;
+  color: var(--mio-muted); box-shadow: var(--mio-shadow); transition: border-color .12s;
+}
+.tool::after { content: '→'; position: absolute; right: 16px; top: 16px; font-size: 1.2rem; color: var(--mio-border); transition: color .12s, transform .12s; }
+.tool:hover, .tool:focus-visible { border-color: var(--mio-accent); color: var(--mio-muted); }
+.tool:hover::after, .tool:focus-visible::after { color: var(--mio-accent); transform: translateX(3px); }
+.tool__name { color: var(--mio-heading); font-weight: 900; font-size: 1.2rem; }
+.tool__desc { font-size: .95rem; }
+
+/* ---- Check communication ---- */
+.mio-ping:empty { display: none; }
+.mio-ping { margin-top: 12px; padding: 12px 14px; border-radius: 6px; background: var(--mio-code); border-left: 4px solid var(--mio-idle); }
+.mio-ping[data-result="ok"] { border-left-color: var(--mio-ok); }
+.mio-ping[data-result="busy"] { border-left-color: var(--mio-warn); }
+.mio-ping[data-result="err"] { border-left-color: var(--mio-bad); }
+.mio-ping dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.mio-ping dt { color: var(--mio-muted); font-weight: 700; }
+.mio-ping dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .mio-ping dl { grid-template-columns: 1fr; } .mio-ping dd { margin-bottom: 6px; } }
+
+/* ---- SCPI console (<mio-scpi-console>) ---- */
+.mio-console { display: flex; flex-direction: column; gap: 12px; }
+.mio-console__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mio-console__head h2 { margin: 0; }
+.mio-console__log {
+  font: 400 .8rem/1.55 var(--mlx-font-mono); background: var(--mio-code); color: var(--mio-text);
+  border: 1px solid var(--mio-border); border-radius: 6px; height: 300px; overflow: auto; padding: 8px 10px;
+  white-space: pre-wrap; word-break: break-all;
+}
+.mio-l-tx { color: var(--mio-heading); font-weight: 700; }
+.mio-l-rx { color: var(--mio-text); }
+.mio-l-sys { color: var(--mio-muted); }
+.mio-l-err { color: var(--mio-bad); }
+@media (prefers-color-scheme: dark) { .mio-l-tx { color: var(--mio-accent); } }
+
+/* ---- Tables (guide §4.3) ---- */
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th { background: var(--mlx-color-royal-blue); color: #fff; font-weight: 700; padding: 8px 12px; text-align: left; }
+td { border-bottom: 1px solid var(--mio-border); padding: 8px 12px; }
+tr:nth-child(even) td { background: var(--mio-code); }
+.mio-btn.mio-mono { font-family: var(--mlx-font-mono); }

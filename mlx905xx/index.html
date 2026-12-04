@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#00354B">
+  <title>MLX90514 / MLX90520 · Melexis IO</title>
+  <link rel="icon" href="../img/m-blue.svg" type="image/svg+xml">
+  <link rel="icon" href="../img/m-green.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../css/mio.css">
+  <link rel="stylesheet" href="./page.css">
+  <script type="module" src="../js/mio.js"></script>
+</head>
+<body>
+  <header data-mio-bar></header>
+  <main data-mio-page="./page.js">
+    <nav class="mio-crumbs" aria-label="Breadcrumb"><a href="../">All products</a></nav>
+    <h1>MLX90514 / MLX90520</h1>
+    <div class="mio-stack">
+      <section class="mio-card" aria-labelledby="h-sensor">
+        <div class="mio-row mio-row--between">
+          <h2 id="h-sensor">Sensor</h2>
+          <span class="x5-state" data-x5="state" data-s="idle">Stopped</span>
+        </div>
+        <div class="mio-row">
+          <button type="button" class="mio-btn-primary" data-x5="start" disabled>Start</button>
+          <button type="button" class="mio-btn" data-x5="stop" disabled>Stop</button>
+          <button type="button" class="mio-btn" data-x5="off" disabled>Sensor power off</button>
+        </div>
+        <p class="x5-msg" data-x5="msg">Connect the Melexis IO board, then press Start.</p>
+        <p class="x5-device mio-mono" data-x5="device" hidden></p>
+        <p class="x5-errors" data-x5="errors" hidden></p>
+        <ul class="x5-checks" data-x5="checks" hidden></ul>
+      </section>
+
+      <div class="x5-grid">
+        <section class="mio-card" aria-labelledby="h-angle">
+          <h2 id="h-angle">Angle</h2>
+          <div class="x5-angle" data-x5="deg">–</div>
+          <dl class="x5-units mio-mono">
+            <dt>° ′ ″</dt><dd data-x5="dms">–</dd>
+            <dt>LSB</dt><dd data-x5="lsb">–</dd>
+            <dt>rad</dt><dd data-x5="rad">–</dd>
+            <dt>mrad</dt><dd data-x5="mrad">–</dd>
+          </dl>
+          <p class="x5-small mio-mono" data-x5="sector">&nbsp;</p>
+          <dl class="x5-live mio-mono" data-x5="live"></dl>
+        </section>
+        <section class="mio-card" aria-labelledby="h-3d">
+          <div class="mio-row mio-row--between">
+            <h2 id="h-3d">Rotor</h2>
+            <span class="mio-row">
+              <button type="button" class="mio-btn mio-btn--small" data-x5="view-reset">Reset view</button>
+              <button type="button" class="mio-btn mio-btn--small" data-x5="full">Full screen</button>
+            </span>
+          </div>
+          <div class="x5-3d" data-x5="stage"><canvas data-x5="view" aria-label="3D view of the sensor board and rotor"></canvas>
+            <p class="x5-3d-msg" data-x5="view-msg">Loading the 3D model…</p>
+            <div class="x5-hud" aria-live="off">
+              <div class="x5-hud-read">
+                <span class="x5-state" data-x5="hud-state" data-s="idle">Stopped</span>
+                <div class="x5-hud-deg" data-x5="hud-deg">–</div>
+                <div class="x5-hud-units mio-mono" data-x5="hud-units"></div>
+              </div>
+              <div class="x5-hud-btns">
+                <button type="button" class="mio-btn mio-btn--small" data-x5="full-reset">Reset view</button>
+                <button type="button" class="mio-btn mio-btn--small" data-x5="full-exit">Exit full screen</button>
+              </div>
+            </div></div>
+          <div class="mio-row x5-small">
+            <label><input type="checkbox" data-x5="carrier" checked> Carrier disc</label>
+            <label><input type="checkbox" data-x5="reverse"> Reverse direction</label>
+            <span data-x5="tracks"></span>
+          </div>
+        </section>
+      </div>
+
+      <section class="mio-card" aria-labelledby="h-hist">
+        <div class="mio-row mio-row--between">
+          <h2 id="h-hist">Noise</h2>
+          <div class="mio-row x5-small">
+            <span class="x5-seg" role="group" aria-label="Window">
+              <button type="button" class="mio-btn mio-btn--small" data-x5-win="5" aria-pressed="false">5 s</button>
+              <button type="button" class="mio-btn mio-btn--small" data-x5-win="10" aria-pressed="true">10 s</button>
+            </span>
+            <label><input type="checkbox" data-x5="log"> Log scale</label>
+          </div>
+        </div>
+        <p class="x5-small" data-x5="hist-mode">&nbsp;</p>
+        <div class="x5-hist"><canvas data-x5="hist" aria-label="Histogram of the angle noise"></canvas></div>
+        <dl class="x5-stats mio-mono" data-x5="stats"></dl>
+      </section>
+
+      <section class="mio-card" aria-labelledby="h-link">
+        <h2 id="h-link">Link</h2>
+        <dl class="x5-stats mio-mono" data-x5="counters"></dl>
+      </section>
+
+      <section class="mio-card" aria-labelledby="h-comm">
+        <h2 id="h-comm">Communication</h2>
+        <button type="button" class="mio-btn-primary" data-mio-ping>Check communication</button>
+        <div data-mio-ping-out></div>
+      </section>
+      <mio-scpi-console></mio-scpi-console>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* MLX90901 page. Only --mio-* / --mlx-* tokens from ../css/mio.css; classes prefixed x9-. */
+.x9-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .x9-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
+.x9-grid > .mio-card { margin: 0; }
+.mio-stack > .x9-grid { margin-top: 16px; }
+
+.x9-state { font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--mio-border); color: var(--mio-muted); white-space: nowrap; }
+.x9-state[data-s="ok"] { background: var(--mio-ok); border-color: var(--mio-ok); color: var(--mlx-color-royal-blue); }
+.x9-state[data-s="link"] { background: var(--mio-warn); border-color: var(--mio-warn); color: var(--mlx-color-royal-blue); }
+.x9-msg { margin: 12px 0 0; color: var(--mio-muted); }
+.x9-msg[data-err] { color: var(--mio-bad); }
+
+.x9-mag { font: 700 clamp(2rem, 6vw, 2.8rem)/1.1 var(--mlx-font-mono); color: var(--mio-heading); font-variant-numeric: tabular-nums; margin: 4px 0 12px; white-space: nowrap; }
+.x9-unit { font-size: .55em; color: var(--mio-muted); }
+.x9-vals { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.x9-vals dt { color: var(--mio-muted); }
+.x9-vals dd { margin: 0; }
+.x9-vals dt.x9-fz, .x9-vals dt.x9-fxy { font-weight: 700; }
+.x9-vals dt.x9-fz { color: var(--mlx-color-coral-red); }
+.x9-vals dt.x9-fxy { color: var(--mlx-color-gold-yellow); }
+.x9-stats { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.x9-stats > div { display: flex; gap: 8px; }
+.x9-stats dt { color: var(--mio-muted); }
+.x9-stats dd { margin: 0; overflow-wrap: anywhere; }
+.x9-small { font-size: .85rem; color: var(--mio-muted); margin: 8px 0 4px; }
+.x9-small label { display: inline-flex; align-items: center; gap: 6px; }
+.x9-small input[type="range"] { width: 140px; accent-color: var(--mlx-color-electric-green); }
+.x9-key { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin: 0 4px 0 6px; }
+.x9-key--fz { background: var(--mlx-color-coral-red); }
+.x9-key--fxy { background: var(--mlx-color-gold-yellow); }
+
+.x9-3d { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, var(--mio-surface), var(--mio-page)); }
+.x9-3d canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.x9-3d-msg { position: absolute; inset: auto 0 8px; text-align: center; margin: 0; font-size: .85rem; color: var(--mio-muted); }
+
+/* full screen 3D view (.x9-full: CSS pinning, also where the Fullscreen API is missing, e.g. iPhone Safari) */
+.x9-hud { display: none; }
+.x9-3d.x9-full { position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100vh; height: 100dvh;
+  aspect-ratio: auto; border-radius: 0; }
+.x9-full .x9-hud { display: block; position: absolute; inset: 0; pointer-events: none; }
+.x9-hud > * { pointer-events: auto; }
+.x9-hud-read { position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left));
+  max-width: calc(100% - 24px); padding: 8px 12px; border: 1px solid var(--mio-border); border-radius: 8px;
+  background: color-mix(in srgb, var(--mio-surface) 82%, transparent); }
+.x9-hud-mag { font: 700 clamp(1.8rem, 8vw, 2.8rem)/1.1 var(--mlx-font-mono); color: var(--mio-heading);
+  font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 6px; }
+.x9-hud-vals { white-space: pre-line; font-size: .85rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.x9-hud-btns { position: absolute; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px;
+  right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+html.x9-noscroll, html.x9-noscroll body { overflow: hidden; }

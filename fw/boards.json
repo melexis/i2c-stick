@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "about": "Board registry, docs/multi-board-update.md §4. Published next to the binaries: keep names neutral.",
+  "boards": {
+    "MIO1": {
+      "name": "F446 board",
+      "mcu": "STM32F446",
+      "silicon": {"reg": "DBGMCU_IDCODE", "mask": "0xFFF", "value": "0x421"},
+      "rom": {"type": "stdfu", "usb": "0483:DF11", "layout": "@Internal Flash  /0x08000000/04*016Kg,01*064Kg,03*128Kg"},
+      "usb": ["CAFE:4F46"],
+      "layout": {"updater_base": "0x08000000", "updater_max": 65536, "app_base": "0x08010000", "app_max": 458752,
+                 "ram": ["0x20000000", "0x20020000"]},
+      "board_record": false,
+      "paths": ["serial", "network", "stdfu"],
+      "files": {"app": "firmware.bin", "app_json": "firmware.json", "updater": "updater.bin"}
+    },
+    "QT20": {
+      "name": "Trinkey QT2040",
+      "mcu": "RP2040",
+      "rom": {"type": "uf2", "family": "0xe48bff56"},
+      "usb": ["239A:8109"],
+      "layout": {"updater_base": "0x10000100", "updater_max": 261888, "app_base": "0x10040000", "app_max": 1048576,
+                 "ram": ["0x20000000", "0x20042000"], "flash_size": 8388608},
+      "board_record": true,
+      "paths": ["serial", "network", "uf2"],
+      "files": {"app": "firmware-qt20.bin", "app_json": "firmware-qt20.json", "full_uf2": "full-qt20.uf2"}
+    },
+    "KB20": {
+      "name": "KB2040",
+      "mcu": "RP2040",
+      "rom": {"type": "uf2", "family": "0xe48bff56"},
+      "usb": ["239A:8105"],
+      "layout": {"updater_base": "0x10000100", "updater_max": 261888, "app_base": "0x10040000", "app_max": 1048576,
+                 "ram": ["0x20000000", "0x20042000"], "flash_size": 8388608},
+      "board_record": true,
+      "paths": ["serial", "network", "uf2"],
+      "files": {"app": "firmware-kb20.bin", "app_json": "firmware-kb20.json", "full_uf2": "full-kb20.uf2"}
+    },
+    "KB23": {
+      "name": "KB2350",
+      "mcu": "RP2350",
+      "reserved": true
+    },
+    "PM23": {
+      "name": "Pro Micro RP2350",
+      "mcu": "RP2350",
+      "rom": {"type": "uf2", "family": "0xe48bff59", "drive": "RP2350"},
+      "usb": ["1B4F:0026"],
+      "layout": {"updater_base": "0x10000000", "updater_max": 262144, "app_base": "0x10040000", "app_max": 1048576,
+                 "ram": ["0x20000000", "0x20082000"], "flash_size": 16777216},
+      "board_record": true,
+      "paths": ["serial", "network", "uf2"],
+      "files": {"app": "firmware-pm23.bin", "app_json": "firmware-pm23.json", "full_uf2": "full-pm23.uf2"}
+    }
+  }
+}

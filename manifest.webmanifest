@@ -1,0 +1,16 @@
+{
+  "name": "Melexis IO",
+  "short_name": "Melexis IO",
+  "description": "Product pages and tools for Melexis IO boards over USB.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EBEBEB",
+  "theme_color": "#00354B",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
